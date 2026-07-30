@@ -1,0 +1,16 @@
+# json_to_ini standalone config (when run outside esMDNotificationRetrieval)
+# S3 credentials: Lambda env vars first (S3_BUCKET_AWS_ACCESS_KEY_ID, S3_BUCKET_AWS_SECRET_ACCESS_KEY), fall back to config below
+
+logging:
+  level: "INFO"
+
+LoissS3Bucket:
+  S3_Bucket_Aws_Access_Key_Id: ""
+  S3_Bucket_Aws_Secret_Access_Key: ""
+  Region_Name: "us-east-1"
+  Loiss_S3_Bucket: "esmdautomation"
+  Response_Prefix: "RESPONSES"       # where .INI files are written
+  Processed_Files: "PROCESSED"       # where JSON is moved after processing
+  Final_Response_Prefix: "JSONRESPONSES"  # where to read JSON response files from
+  Errored_Prefix: "ERRORED"
+  # Fallback credentials when env vars S3_BUCKET_AWS_ACCESS_KEY_ID / S3_BUCKET_AWS_SECRET_ACCESS_KEY are not set
